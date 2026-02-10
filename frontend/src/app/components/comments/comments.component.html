@@ -1,0 +1,16 @@
+<div class="comments-section">
+  
+<!-- luego creamos la lista de comentarios -->
+<div *ngFor="let comment of commentsList" class="comment-card">
+  <p><strong>{{comment.username}}:</strong> {{comment.content}}</p>
+  <button matIconButton *ngIf="auth.isLoggedIn() && auth.getUsername() === comment.username" (click)="deleteComment(comment.id)">
+    <mat-icon>delete</mat-icon>
+  </button>
+</div>
+
+<!-- ahora, debajo de la lista el formulario para crear un comentario-->
+<form (ngSubmit)="addComment()">
+  <input id="content" [(ngModel)]="newCommentContent" name="content" required type="text">
+  <button type="submit">Post Comment</button>
+</form>
+</div>

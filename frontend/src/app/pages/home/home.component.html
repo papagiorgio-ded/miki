@@ -1,0 +1,14 @@
+<main class="main">
+  <div *ngFor="let post of posts" class="post-card">
+    <img [src]="post.image_url" alt="post.username">
+    <app-likes-number [postId]="post.id"></app-likes-number>
+    <p>{{post.username}} {{ post.content }}</p>
+    <button *ngIf="auth.isloggedIn()" (click)="deletePost(post.id)">Delete</button>
+    <app-comments *ngIf="auth.isloggedIn() && commentsVisible[post.id]" [postId]="post.id"></app-comments>
+    <button *ngIf="auth.isloggedIn()" (click)="toggleComments(post.id)"> 
+      {{ commentsVisible[post.id] ? 'Hide Comments' : 'Show Comments' }}
+    </button>
+  </div>
+</main>
+    
+<router-outlet />

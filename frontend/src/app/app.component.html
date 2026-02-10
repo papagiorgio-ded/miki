@@ -1,0 +1,9 @@
+<nav>
+    <a routerLink="/">Home</a>
+    <a *ngIf="!auth.isloggedIn()" routerLink="/login">Login</a>
+    <a *ngIf="auth.isloggedIn()" routerLink="/profile">Profile</a>
+    <a *ngIf="auth.isloggedIn()" href="#" (click)="logout()">Logout</a>
+    <a *ngIf="auth.isloggedIn()" routerLink="/create-post">Create Post</a>
+</nav>
+    
+<router-outlet/>
